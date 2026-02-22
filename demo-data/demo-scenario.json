@@ -1,0 +1,8 @@
+{
+  "scenario": "Contoso Manufacturing - Weekly Risk Briefing",
+  "company": "Boeing",
+  "department": "Supply Chain Operations",
+  "vendors": ["Spirit AeroSystems", "Safran", "GE Aerospace"],
+  "expectedRiskLevel": "ORANGE",
+  "story": "Proveedor principal con problemas financieros + equipo interno con señales de burnout + noticias negativas en mercado aeroespacial"
+}

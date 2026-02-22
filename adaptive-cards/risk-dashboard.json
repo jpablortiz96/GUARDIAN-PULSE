@@ -1,0 +1,207 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "🛡️ GUARDIAN PULSE",
+          "weight": "Bolder",
+          "size": "Large",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Risk Intelligence Report",
+          "spacing": "Small",
+          "isSubtle": true,
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "spacing": "Large",
+      "items": [
+        {
+          "type": "Container",
+          "style": "attention",
+          "$when": "${riskScore >= 6}"
+          ,
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${riskScore}/10",
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "style": "warning",
+          "$when": "${riskScore >= 3 && riskScore < 6}"
+          ,
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${riskScore}/10",
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "style": "good",
+          "$when": "${riskScore < 3}"
+          ,
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${riskScore}/10",
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "External Risk",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${externalRisk}/10",
+              "size": "Medium",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Internal Pulse",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${internalRisk}/10",
+              "size": "Medium",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Vendor Risk",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center"
+            },
+            {
+              "type": "TextBlock",
+              "text": "${vendorRisk}/10",
+              "size": "Medium",
+              "horizontalAlignment": "Center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "⚡ TOP THREATS",
+      "separator": true,
+      "spacing": "Large",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "$data": "${topThreats}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "• ${$data}",
+          "wrap": true,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Company:",
+          "value": "${companyName}"
+        },
+        {
+          "title": "Department:",
+          "value": "${department}"
+        },
+        {
+          "title": "Risk Level:",
+          "value": "${riskLevel}"
+        },
+        {
+          "title": "Generated:",
+          "value": "${generatedAt}"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "📋 View Full Report",
+      "url": "${reportUrl}"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "🚨 Create Alert",
+      "data": {
+        "action": "create_alert",
+        "score": "${riskScore}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "🔄 Refresh Analysis",
+      "data": {
+        "action": "refresh"
+      }
+    }
+  ]
+}

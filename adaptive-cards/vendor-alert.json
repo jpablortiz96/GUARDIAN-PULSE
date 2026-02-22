@@ -1,0 +1,226 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "📡 VENDOR RISK ALERT",
+          "weight": "Bolder",
+          "size": "Large",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "${vendorName}",
+          "weight": "Bolder",
+          "size": "Medium",
+          "spacing": "Small",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "spacing": "Large",
+      "items": [
+        {
+          "type": "Container",
+          "style": "attention",
+          "$when": "${financialRiskScore >= 6}",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${financialRiskScore}/10",
+              "horizontalAlignment": "Center",
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "style": "warning",
+          "$when": "${financialRiskScore >= 3 && financialRiskScore < 6}",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${financialRiskScore}/10",
+              "horizontalAlignment": "Center",
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "style": "good",
+          "$when": "${financialRiskScore < 3}",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${financialRiskScore}/10",
+              "horizontalAlignment": "Center",
+              "size": "ExtraLarge",
+              "weight": "Bolder",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Stock Change",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "📈 ${priceChangePercent}%",
+              "horizontalAlignment": "Center",
+              "size": "Medium",
+              "wrap": true,
+              "$when": "${priceChangePercent >= 0}"
+            },
+            {
+              "type": "TextBlock",
+              "text": "📉 ${priceChangePercent}%",
+              "horizontalAlignment": "Center",
+              "size": "Medium",
+              "wrap": true,
+              "$when": "${priceChangePercent < 0}"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Recent News",
+              "weight": "Bolder",
+              "horizontalAlignment": "Center",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "${recentNewsCount}",
+              "horizontalAlignment": "Center",
+              "size": "Medium",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Risk Assessment",
+      "separator": true,
+      "spacing": "Large",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "style": "attention",
+      "$when": "${financialRiskScore >= 6}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${assessment}",
+          "weight": "Bolder",
+          "horizontalAlignment": "Center",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "warning",
+      "$when": "${financialRiskScore >= 3 && financialRiskScore < 6}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${assessment}",
+          "weight": "Bolder",
+          "horizontalAlignment": "Center",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "good",
+      "$when": "${financialRiskScore < 3}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${assessment}",
+          "weight": "Bolder",
+          "horizontalAlignment": "Center",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Ticker:",
+          "value": "${ticker}"
+        },
+        {
+          "title": "Analysis Date:",
+          "value": "${analysisDate}"
+        },
+        {
+          "title": "Data Source:",
+          "value": "NewsAPI + Alpha Vantage"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "📰 View News Sources",
+      "url": "${newsUrl}"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📋 Request Vendor Review",
+      "data": {
+        "action": "vendor_review",
+        "vendor": "${vendorName}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "⬆️ Escalate to Procurement",
+      "data": {
+        "action": "escalate",
+        "vendor": "${vendorName}"
+      }
+    }
+  ]
+}

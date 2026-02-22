@@ -1,0 +1,140 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "attention",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "⚠️ CRITICAL RISK ALERT",
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Immediate Action Required",
+          "size": "Medium",
+          "weight": "Bolder",
+          "spacing": "Small",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "spacing": "Large",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${alertTitle}",
+          "size": "Large",
+          "weight": "Bolder",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "${riskScore}/10",
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Attention",
+          "spacing": "Medium",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Alert generated: ${timestamp}",
+          "isSubtle": true,
+          "spacing": "Small",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "SUMMARY",
+      "weight": "Bolder",
+      "separator": true,
+      "spacing": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${riskSummary}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "IMMEDIATE ACTIONS",
+      "weight": "Bolder",
+      "separator": true,
+      "spacing": "Large",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "$data": "${immediateActions}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${$index + 1}. ${$data}",
+          "weight": "Bolder",
+          "wrap": true,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Department affected:",
+          "value": "${department}"
+        }
+      ]
+    },
+    {
+      "type": "ActionSet",
+      "spacing": "Large",
+      "actions": [
+        {
+          "type": "Action.Submit",
+          "title": "✅ Acknowledge Alert",
+          "style": "destructive",
+          "data": {
+            "action": "acknowledge",
+            "alertId": "${alertId}"
+          }
+        },
+        {
+          "type": "Action.Submit",
+          "title": "🔺 Escalate to Leadership",
+          "style": "destructive",
+          "data": {
+            "action": "escalate_leadership",
+            "alertId": "${alertId}"
+          }
+        },
+        {
+          "type": "Action.OpenUrl",
+          "title": "📋 View Response Plan",
+          "style": "destructive",
+          "url": "${responsePlanUrl}"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Alert ID: ${alertId} | Powered by GUARDIAN PULSE",
+      "size": "Small",
+      "isSubtle": true,
+      "spacing": "Medium",
+      "wrap": true
+    }
+  ]
+}
