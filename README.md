@@ -8,7 +8,6 @@
 [![Microsoft Copilot Studio](https://img.shields.io/badge/Copilot_Studio-M365-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://copilotstudio.microsoft.com/)
 [![MCP Protocol](https://img.shields.io/badge/MCP-modelcontextprotocol-FF6B35?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Azure Entra ID](https://img.shields.io/badge/Azure_Entra_ID-OAuth2.0-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com/)
-[![Hackathon](https://img.shields.io/badge/Agents_League_2026-33%2F33_pts-gold?style=for-the-badge&logo=trophy&logoColor=white)]()
 
 > **Real-time enterprise risk intelligence powered by a multi-agent AI architecture, MCP protocol, and Microsoft 365 ecosystem.**
 
@@ -31,7 +30,6 @@
 - [Adaptive Cards UI](#-adaptive-cards-ui)
 - [Data Sources](#-data-sources)
 - [OAuth Security](#-oauth-security)
-- [Hackathon Scoring](#-hackathon-scoring)
 
 ---
 
@@ -389,22 +387,6 @@ MCP Server → Azure Entra ID → Access Token → Microsoft Graph API
 
 Token caching is implemented with a 5-minute refresh buffer to minimize authentication overhead.
 
----
-
-## 🏆 Hackathon Scoring
-
-**Agents League 2026 — Total Score: 33 / 33 pts** 🥇
-
-| Criteria | Points | Status |
-|----------|--------|--------|
-| M365 Copilot Chat Agent | Required | ✅ Implemented |
-| Connected Agents Architecture (4 agents) | 15 pts | ✅ Implemented |
-| External MCP Server — Read & Write | 8 pts | ✅ Implemented |
-| OAuth Security for MCP (Entra ID) | 5 pts | ✅ Implemented |
-| Adaptive Cards for UI/UX | 5 pts | ✅ Implemented |
-| **TOTAL** | **33 pts** | ✅ **PERFECT SCORE** |
-
----
 
 ## 📄 License
 
